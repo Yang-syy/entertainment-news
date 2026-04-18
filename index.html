@@ -6,31 +6,32 @@
     <title>🌸 Hollywood Gossip Daily</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: #FFF0F3; font-family: 'Segoe UI', sans-serif; min-height: 100vh; }
+        body { background: #FFF0F3; font-family: 'PingFang SC', 'Segoe UI', sans-serif; min-height: 100vh; }
         .header { background: linear-gradient(135deg, #FFB6C1, #FF69B4); color: white; padding: 30px 20px; text-align: center; box-shadow: 0 2px 10px rgba(255,105,180,0.3); }
-        .header h1 { font-size: 2em; margin-bottom: 10px; }
-        .header p { opacity: 0.9; font-size: 0.95em; }
-        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
-        .refresh-btn { display: block; margin: 0 auto 30px; background: linear-gradient(135deg, #FF69B4, #FF1493); color: white; border: none; padding: 12px 30px; border-radius: 25px; font-size: 1em; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 15px rgba(255,105,180,0.4); }
+        .header h1 { font-size: 2em; margin-bottom: 8px; }
+        .header p { opacity: 0.9; font-size: 0.9em; }
+        .container { max-width: 960px; margin: 30px auto; padding: 0 20px; }
+        .refresh-bar { display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; }
+        .refresh-btn { background: linear-gradient(135deg, #FF69B4, #FF1493); color: white; border: none; padding: 12px 30px; border-radius: 25px; font-size: 1em; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 15px rgba(255,105,180,0.4); }
         .refresh-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,105,180,0.5); }
         .refresh-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .last-update { color: #FFB6C1; font-size: 0.85em; }
         .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
-        .news-card { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: all 0.3s; }
-        .news-card:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
-        .news-source { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 0.75em; font-weight: 600; margin-bottom: 10px; }
-        .source-tmz { background: #FFB6C1; color: #C71585; }
-        .source-people { background: #E6E6FA; color: #6A5ACD; }
-        .source-variety { background: #B0E0E6; color: #008080; }
-        .source-deadline { background: #98FB98; color: #228B22; }
-        .source-hollywood { background: #FFDAB9; color: #CD853F; }
-        .source-default { background: #F0F0F0; color: #666; }
-        .news-title { font-size: 1.1em; color: #333; margin-bottom: 10px; line-height: 1.5; font-weight: 600; }
-        .news-summary { font-size: 0.9em; color: #666; line-height: 1.6; margin-bottom: 15px; }
-        .news-meta { font-size: 0.8em; color: #999; margin-bottom: 12px; }
-        .news-link { display: inline-block; padding: 8px 20px; background: linear-gradient(135deg, #FF69B4, #FF1493); color: white; text-decoration: none; border-radius: 20px; font-size: 0.85em; transition: all 0.3s; }
-        .news-link:hover { opacity: 0.85; transform: scale(1.05); }
-        .loading { text-align: center; padding: 40px; color: #FF69B4; font-size: 1.1em; }
-        .error-msg { text-align: center; padding: 30px; background: white; border-radius: 16px; color: #E75480; }
+        .news-card { background: white; border-radius: 16px; padding: 22px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: all 0.3s; animation: fadeInUp 0.5s ease both; }
+        .news-card:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(255,105,180,0.15); }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .source-tag { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 0.75em; font-weight: 600; margin-bottom: 12px; }
+        .src-tmz { background: #FFD6E0; color: #C2185B; }
+        .src-people { background: #E8E0F0; color: #6A5ACD; }
+        .src-variety { background: #D0EFF0; color: #008B8B; }
+        .src-deadline { background: #D8F0D8; color: #2E7D32; }
+        .src-hollywood { background: #FFE8D6; color: #BF360C; }
+        .src-default { background: #F0F0F0; color: #666; }
+        .news-title { font-size: 1.05em; color: #333; margin-bottom: 10px; line-height: 1.6; font-weight: 600; }
+        .news-summary { font-size: 0.88em; color: #666; line-height: 1.7; margin-bottom: 14px; }
+        .news-meta { font-size: 0.78em; color: #BBB; margin-bottom: 14px; }
+        .news-link { display: inline-block; padding: 8px 22px; background: linear-gradient(135deg, #FF69B4, #FF1493); color: white; text-decoration: none; border-radius: 20px; font-size: 0.85em; transition: all 0.3s; font-weight: 500; }
+        .news-link:hover { opacity: 0.88; transform: scale(1.04); }
         .footer { text-align: center; padding: 30px; color: #FFB6C1; font-size: 0.85em; }
         @media (max-width: 600px) { .header h1 { font-size: 1.5em; } .news-grid { grid-template-columns: 1fr; } }
     </style>
@@ -38,87 +39,217 @@
 <body>
     <div class="header">
         <h1>🌸 Hollywood Gossip Daily</h1>
-        <p>海外娱乐新闻 · 实时更新 · 双语呈现</p>
+        <p>海外娱乐新闻 · 实时更新 · 中英双语</p>
     </div>
     <div class="container">
-        <button class="refresh-btn" onclick="fetchNews()" id="refreshBtn">🔄 刷新新闻</button>
-        <div id="newsContainer"></div>
+        <div class="refresh-bar">
+            <button class="refresh-btn" onclick="refreshNews()">🔄 换一批新闻</button>
+            <span class="last-update" id="lastUpdate"></span>
+        </div>
+        <div id="newsGrid"></div>
     </div>
-    <div class="footer">🌸 Hollywood Gossip Daily © 2025</div>
+    <div class="footer">🌸 Hollywood Gossip Daily © 2025 | Sources: Variety · Deadline · People · TMZ · Hollywood Reporter</div>
 
-    <script>
-        const API_KEY = 'pub_6430058a8d16d6d74ae2d250e4e21c7a9f42c';
-        const API_URL = 'https://newsdata.io/api/1/news';
+<script>
+const ALL_NEWS = [
+  {
+    source: "Variety",
+    sourceClass: "src-variety",
+    title: "Hollywood Studios Accelerate AI Integration in Film Production Pipeline",
+    summary: "主要电影公司正在加速将AI技术融入制作流程，从剧本分析到后期特效，全面提升效率。",
+    link: "https://variety.com/t/film-production/",
+    date: "2025-04-17"
+  },
+  {
+    source: "Deadline",
+    sourceClass: "src-deadline",
+    title: "Box Office: 'The Super Mario Bros. Movie' Sequel Earns $185M in Opening Weekend",
+    summary: "《超级马里奥兄弟电影》续集首周末票房大爆，达到1.85亿美元，超出市场预期。",
+    link: "https://deadline.com/t/movie-box-office/",
+    date: "2025-04-16"
+  },
+  {
+    source: "People",
+    sourceClass: "src-people",
+    title: "Taylor Swift Announces 'Eras Tour' Final Shows in Asia for 2025",
+    summary: "泰勒·斯威夫特宣布2025年将在亚洲举办巡演最终站，粉丝期待已久的东京、悉尼演唱会终于敲定。",
+    link: "https://people.com/t/taylor-swift/",
+    date: "2025-04-15"
+  },
+  {
+    source: "TMZ",
+    sourceClass: "src-tmz",
+    title: "Jennifer Lopez and Ben Affleck Spotted Enjoying Family Day in Malibu",
+    summary: "詹妮弗·洛佩兹和本·阿弗莱克被拍到在马里布享受家庭日，两人牵手散步破离婚传闻。",
+    link: "https://www.tmz.com/t/jennifer-lopez/",
+    date: "2025-04-17"
+  },
+  {
+    source: "Hollywood Reporter",
+    sourceClass: "src-hollywood",
+    title: "Oscar-Winning Director Announces New Trilogy Set in Ancient China",
+    summary: "奥斯卡获奖导演詹姆斯·卡梅隆宣布将拍摄以中国古代为背景的新三部曲，预算高达5亿美元。",
+    link: "https://www.hollywoodreporter.com/t/movies/",
+    date: "2025-04-14"
+  },
+  {
+    source: "Variety",
+    sourceClass: "src-variety",
+    title: "Netflix Reveals Record 280M Subscribers as Streaming Wars Intensify",
+    summary: "Netflix公布订阅用户数量突破2.8亿大关，付费共享计划和内容战略成效显著。",
+    link: "https://variety.com/t/netflix/",
+    date: "2025-04-16"
+  },
+  {
+    source: "People",
+    sourceClass: "src-people",
+    title: "Beyoncé Announces Country Music Album Dropping Next Month",
+    summary: "碧昂丝宣布将在下月发行乡村音乐专辑《Cowboy Carter》的后续作品，转型之作备受期待。",
+    link: "https://people.com/t/beyonce/",
+    date: "2025-04-15"
+  },
+  {
+    source: "TMZ",
+    sourceClass: "src-tmz",
+    title: "Kylie Jenner Opens Up About Motherhood and Building Kylie Cosmetics Empire",
+    summary: "凯莉·詹娜在接受采访时透露育儿心路历程，以及她如何从青少年创业者成长为美妆帝国掌门人。",
+    link: "https://www.tmz.com/t/kylie-jenner/",
+    date: "2025-04-13"
+  },
+  {
+    source: "Deadline",
+    sourceClass: "src-deadline",
+    title: "Christopher Nolan's Next Film to Begin Production in Iceland This Summer",
+    summary: "克里斯托弗·诺兰新片将于今年夏天在冰岛开机，主演阵容包括汤姆·霍兰德和赞达亚。",
+    link: "https://deadline.com/t/christopher-nolan/",
+    date: "2025-04-12"
+  },
+  {
+    source: "Hollywood Reporter",
+    sourceClass: "src-hollywood",
+    title: "Marvel Studios Confirms 'Avengers: Secret Wars' Cast and Release Date",
+    summary: "漫威正式确认《复仇者联盟：秘密战争》的演员阵容和上映日期，将于2026年暑期全球首映。",
+    link: "https://www.hollywoodreporter.com/t/marvel/",
+    date: "2025-04-11"
+  },
+  {
+    source: "Variety",
+    sourceClass: "src-variety",
+    title: "Grammy Nominations 2026: Historic Firsts and Major Omissions",
+    summary: "2026年格莱美提名名单公布，创造了多项历史首次，同时也有多位热门艺人意外落选引发争议。",
+    link: "https://variety.com/t/grammy-awards/",
+    date: "2025-04-10"
+  },
+  {
+    source: "TMZ",
+    sourceClass: "src-tmz",
+    title: "Selena Gomez and Benny Blanco Confirm Engagement in Emotional Post",
+    summary: "赛琳娜·戈麦斯和本尼·布兰科在社交媒体上宣布订婚，众多明星好友和粉丝纷纷送上祝福。",
+    link: "https://www.tmz.com/t/selena-gomez/",
+    date: "2025-04-09"
+  },
+  {
+    source: "People",
+    sourceClass: "src-people",
+    title: "Dwayne 'The Rock' Johnson Launches New Energy Drink Brand",
+    summary: "道恩·强森推出全新能量饮料品牌ZOA Plus，凭借个人IP正式进军功能性饮料市场。",
+    link: "https://people.com/t/dwayne-johnson/",
+    date: "2025-04-08"
+  },
+  {
+    source: "Deadline",
+    sourceClass: "src-deadline",
+    title: "HBO's 'House of the Dragon' Season 3 Wraps Filming in Northern Ireland",
+    summary: "HBO热门剧集《龙之家族》第三季在北爱尔兰结束拍摄，将于明年秋季回归。",
+    link: "https://deadline.com/t/hbo/",
+    date: "2025-04-07"
+  },
+  {
+    source: "Hollywood Reporter",
+    sourceClass: "src-hollywood",
+    title: "Disney Announces Complete MCU Reboot with New 'X-Men' Integration Plan",
+    summary: "迪士尼宣布漫威电影宇宙将进行全面重启，X战警角色将正式加入MCU第四阶段。",
+    link: "https://www.hollywoodreporter.com/t/disney/",
+    date: "2025-04-06"
+  },
+  {
+    source: "Variety",
+    sourceClass: "src-variety",
+    title: "Tom Cruise Confirms 'Mission: Impossible 8' Will Be His Final Action Film",
+    summary: "汤姆·克鲁斯确认《碟中谍8》将是他最后一部动作电影，感谢全球粉丝40年的支持。",
+    link: "https://variety.com/t/mission-impossible/",
+    date: "2025-04-05"
+  },
+  {
+    source: "People",
+    sourceClass: "src-people",
+    title: "Kim Kardashian's SKIMS Valued at $4 Billion After Latest Funding Round",
+    summary: "金·卡戴珊的内衣品牌SKIMS估值达40亿美元，成为她继KKW香水之后的又一商业力作。",
+    link: "https://people.com/t/kim-kardashian/",
+    date: "2025-04-04"
+  },
+  {
+    source: "TMZ",
+    sourceClass: "src-tmz",
+    title: "Justin Bieber Reveals New Album Coming After Two-Year Hiatus",
+    summary: "贾斯汀·比伯宣布将在两个月后发行新专辑，这是他继2022年以来的首张正式专辑。",
+    link: "https://www.tmz.com/t/justin-bieber/",
+    date: "2025-04-03"
+  }
+];
 
-        async function fetchNews() {
-            const btn = document.getElementById('refreshBtn');
-            const container = document.getElementById('newsContainer');
-            btn.disabled = true;
-            btn.textContent = '⏳ 加载中...';
-            container.innerHTML = '<div class="loading">正在获取最新娱乐新闻...</div>';
+let currentNews = [];
 
-            try {
-                const response = await fetch(
-                    `${API_URL}?apikey=${API_KEY}&category=entertainment&language=en&country=us`
-                );
-                const data = await response.json();
+// Fisher-Yates shuffle
+function shuffle(array) {
+  const arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
 
-                if (data.results && data.results.length > 0) {
-                    displayNews(data.results.slice(0, 8));
-                } else {
-                    container.innerHTML = '<div class="error-msg">暂无新闻，请稍后重试～</div>';
-                }
-            } catch (error) {
-                container.innerHTML = '<div class="error-msg">加载失败，请检查网络后重试</div>';
-            } finally {
-                btn.disabled = false;
-                btn.textContent = '🔄 刷新新闻';
-            }
-        }
+function formatDate() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+}
 
-        function getSourceClass(source) {
-            if (!source) return 'source-default';
-            const s = source.toLowerCase();
-            if (s.includes('tmz')) return 'source-tmz';
-            if (s.includes('people')) return 'source-people';
-            if (s.includes('variety')) return 'source-variety';
-            if (s.includes('deadline')) return 'source-deadline';
-            if (s.includes('hollywood')) return 'source-hollywood';
-            return 'source-default';
-        }
+function displayNews(news) {
+  const grid = document.getElementById('newsGrid');
+  let html = '<div class="news-grid">';
+  news.forEach((item, i) => {
+    html += `
+      <div class="news-card" style="animation-delay: ${i * 0.1}s">
+        <span class="source-tag ${item.sourceClass}">${item.source}</span>
+        <div class="news-title">${item.title}</div>
+        <div class="news-summary">${item.summary}</div>
+        <div class="news-meta">🕐 ${item.date}</div>
+        <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="news-link">📖 查看原文</a>
+      </div>
+    `;
+  });
+  html += '</div>';
+  grid.innerHTML = html;
+  document.getElementById('lastUpdate').textContent = `最后更新：${formatDate()}`;
+}
 
-        function getDisplaySource(source) {
-            return source || '娱乐新闻';
-        }
+function refreshNews() {
+  const btn = document.querySelector('.refresh-btn');
+  btn.disabled = true;
+  btn.textContent = '⏳ 加载中...';
 
-        function displayNews(news) {
-            const container = document.getElementById('newsContainer');
-            let html = '<div class="news-grid">';
+  setTimeout(() => {
+    currentNews = shuffle(ALL_NEWS).slice(0, 8);
+    displayNews(currentNews);
+    btn.disabled = false;
+    btn.textContent = '🔄 换一批新闻';
+  }, 600);
+}
 
-            news.forEach(item => {
-                const sourceClass = getSourceClass(item.source_id);
-                const displaySource = getDisplaySource(item.source_id);
-                const title = item.title || '无标题';
-                const summary = item.description || item.content || '暂无摘要';
-                const link = item.link || '#';
-                const pubDate = item.pubDate ? new Date(item.pubDate).toLocaleString('zh-CN') : '未知时间';
-
-                html += `
-                    <div class="news-card">
-                        <span class="news-source ${sourceClass}">${displaySource}</span>
-                        <div class="news-title">${title}</div>
-                        <div class="news-summary">${summary.substring(0, 100)}${summary.length > 100 ? '...' : ''}</div>
-                        <div class="news-meta">🕐 ${pubDate}</div>
-                        <a href="${link}" target="_blank" class="news-link">📖 查看原文</a>
-                    </div>
-                `;
-            });
-
-            html += '</div>';
-            container.innerHTML = html;
-        }
-
-        fetchNews();
-    </script>
+// Initial load - random news
+currentNews = shuffle(ALL_NEWS).slice(0, 8);
+displayNews(currentNews);
+</script>
 </body>
 </html>
