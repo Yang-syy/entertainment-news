@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 Hollywood Gossip Daily</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #FFF0F3; font-family: 'Segoe UI', sans-serif; min-height: 100vh; }
+        .header { background: linear-gradient(135deg, #FFB6C1, #FF69B4); color: white; padding: 30px 20px; text-align: center; box-shadow: 0 2px 10px rgba(255,105,180,0.3); }
+        .header h1 { font-size: 2em; margin-bottom: 10px; }
+        .header p { opacity: 0.9; font-size: 0.95em; }
+        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+        .refresh-btn { display: block; margin: 0 auto 30px; background: linear-gradient(135deg, #FF69B4, #FF1493); color: white; border: none; padding: 12px 30px; border-radius: 25px; font-size: 1em; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 15px rgba(255,105,180,0.4); }
+        .refresh-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,105,180,0.5); }
+        .refresh-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .news-card { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: all 0.3s; }
+        .news-card:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .news-source { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 0.75em; font-weight: 600; margin-bottom: 10px; }
+        .source-tmz { background: #FFB6C1; color: #C71585; }
+        .source-people { background: #E6E6FA; color: #6A5ACD; }
+        .source-variety { background: #B0E0E6; color: #008080; }
+        .source-deadline { background: #98FB98; color: #228B22; }
+        .source-hollywood { background: #FFDAB9; color: #CD853F; }
+        .source-default { background: #F0F0F0; color: #666; }
+        .news-title { font-size: 1.1em; color: #333; margin-bottom: 10px; line-height: 1.5; font-weight: 600; }
+        .news-summary { font-size: 0.9em; color: #666; line-height: 1.6; margin-bottom: 15px; }
+        .news-meta { font-size: 0.8em; color: #999; margin-bottom: 12px; }
+        .news-link { display: inline-block; padding: 8px 20px; background: linear-gradient(135deg, #FF69B4, #FF1493); color: white; text-decoration: none; border-radius: 20px; font-size: 0.85em; transition: all 0.3s; }
+        .news-link:hover { opacity: 0.85; transform: scale(1.05); }
+        .loading { text-align: center; padding: 40px; color: #FF69B4; font-size: 1.1em; }
+        .error-msg { text-align: center; padding: 30px; background: white; border-radius: 16px; color: #E75480; }
+        .footer { text-align: center; padding: 30px; color: #FFB6C1; font-size: 0.85em; }
+        @media (max-width: 600px) { .header h1 { font-size: 1.5em; } .news-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🌸 Hollywood Gossip Daily</h1>
+        <p>海外娱乐新闻 · 实时更新 · 双语呈现</p>
+    </div>
+    <div class="container">
+        <button class="refresh-btn" onclick="fetchNews()" id="refreshBtn">🔄 刷新新闻</button>
+        <div id="newsContainer"></div>
+    </div>
+    <div class="footer">🌸 Hollywood Gossip Daily © 2025</div>
+
+    <script>
+        const API_KEY = 'pub_6430058a8d16d6d74ae2d250e4e21c7a9f42c';
+        const API_URL = 'https://newsdata.io/api/1/news';
+
+        async function fetchNews() {
+            const btn = document.getElementById('refreshBtn');
+            const container = document.getElementById('newsContainer');
+            btn.disabled = true;
+            btn.textContent = '⏳ 加载中...';
+            container.innerHTML = '<div class="loading">正在获取最新娱乐新闻...</div>';
+
+            try {
+                const response = await fetch(
+                    `${API_URL}?apikey=${API_KEY}&category=entertainment&language=en&country=us`
+                );
+                const data = await response.json();
+
+                if (data.results && data.results.length > 0) {
+                    displayNews(data.results.slice(0, 8));
+                } else {
+                    container.innerHTML = '<div class="error-msg">暂无新闻，请稍后重试～</div>';
+                }
+            } catch (error) {
+                container.innerHTML = '<div class="error-msg">加载失败，请检查网络后重试</div>';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '🔄 刷新新闻';
+            }
+        }
+
+        function getSourceClass(source) {
+            if (!source) return 'source-default';
+            const s = source.toLowerCase();
+            if (s.includes('tmz')) return 'source-tmz';
+            if (s.includes('people')) return 'source-people';
+            if (s.includes('variety')) return 'source-variety';
+            if (s.includes('deadline')) return 'source-deadline';
+            if (s.includes('hollywood')) return 'source-hollywood';
+            return 'source-default';
+        }
+
+        function getDisplaySource(source) {
+            return source || '娱乐新闻';
+        }
+
+        function displayNews(news) {
+            const container = document.getElementById('newsContainer');
+            let html = '<div class="news-grid">';
+
+            news.forEach(item => {
+                const sourceClass = getSourceClass(item.source_id);
+                const displaySource = getDisplaySource(item.source_id);
+                const title = item.title || '无标题';
+                const summary = item.description || item.content || '暂无摘要';
+                const link = item.link || '#';
+                const pubDate = item.pubDate ? new Date(item.pubDate).toLocaleString('zh-CN') : '未知时间';
+
+                html += `
+                    <div class="news-card">
+                        <span class="news-source ${sourceClass}">${displaySource}</span>
+                        <div class="news-title">${title}</div>
+                        <div class="news-summary">${summary.substring(0, 100)}${summary.length > 100 ? '...' : ''}</div>
+                        <div class="news-meta">🕐 ${pubDate}</div>
+                        <a href="${link}" target="_blank" class="news-link">📖 查看原文</a>
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        fetchNews();
+    </script>
+</body>
+</html>
